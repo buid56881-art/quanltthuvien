@@ -3,38 +3,58 @@ package baitaptuann10;
 import java.util.Scanner;
 
 public class Sachgiaokhoa extends Sach {
-	public String tinhtrang;
+    private String tinhtrang; 
 
-	public Sachgiaokhoa() {
-	}
+    public Sachgiaokhoa() {
+    }
 
-	public Sachgiaokhoa(String tinhtrang,String masach, String ngaysanxuat, String nhaxuatban, Double dongia, int soluong) {
-		super(masach, ngaysanxuat, nhaxuatban, dongia, soluong);
-		this.tinhtrang=tinhtrang;
-	}
-@Override 
-	public double thanhtien() {
-		if(this.tinhtrang.equalsIgnoreCase("mới"))
-			return soluong*dongia;
-			else 
-				if(this.tinhtrang.equalsIgnoreCase("cũ"))
-					return soluong*dongia*0.5;
-	return 0;
-				
-		
-	}
-@Override
-public  void hienthithongtin() {
-	super.hienthithongtin();
-	System.out.println("tình trạng" +tinhtrang);
-}
-@Override 
-public void nhap() {
-	super.nhap(); 
-   
-	Scanner sc=new Scanner(System.in);
-	System.out.println("Nhập tình trạng");
-		tinhtrang=sc.nextLine();
-	
-}
+    public Sachgiaokhoa(String masach, String tensach, String ngaysanxuat, String nhaxuatban,
+                        double dongia, int soluong, String tinhtrang) {
+        super(masach, tensach, ngaysanxuat, nhaxuatban, dongia, soluong);
+        setTinhtrang(tinhtrang);
+    }
+
+    public String getTinhtrang() {
+        return tinhtrang;
+    }
+
+    public void setTinhtrang(String tinhtrang) {
+        if (tinhtrang == null || (!"mới".equalsIgnoreCase(tinhtrang.trim())
+                && !"moi".equalsIgnoreCase(tinhtrang.trim())
+                && !"cũ".equalsIgnoreCase(tinhtrang.trim())
+                && !"cu".equalsIgnoreCase(tinhtrang.trim()))) {
+            throw new IllegalArgumentException("Tình trạng chỉ nhận Mới/Moi hoặc Cũ/Cu!");
+        }
+        this.tinhtrang = tinhtrang.trim();
+    }
+
+    @Override
+    public double thanhtien() {
+        if ("mới".equalsIgnoreCase(tinhtrang) || "moi".equalsIgnoreCase(tinhtrang)) {
+            return getSoluong() * getDongia();
+        }
+        if ("cũ".equalsIgnoreCase(tinhtrang) || "cu".equalsIgnoreCase(tinhtrang)) {
+            return getSoluong() * getDongia() * 0.5;
+        }
+        return 0;
+    }
+
+    @Override
+    public void nhap(Scanner sc) {
+        super.nhap(sc);
+        while (true) {
+            try {
+                System.out.print("Nhập tình trạng (Moi/Cu): ");
+                setTinhtrang(sc.nextLine());
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Lỗi: " + e.getMessage());
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "[SGK] " + super.toString() + " | Tình trạng: " + tinhtrang;
+    }
 }
